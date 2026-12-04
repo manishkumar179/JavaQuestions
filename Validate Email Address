@@ -1,0 +1,25 @@
+
+class Solution {
+    public boolean isValidEmail(String email) {
+
+        if (email == null || email.contains(" ")) {
+            return false;
+        }
+
+        int at = email.indexOf('@');
+
+        // Check exactly one @
+        if (at <= 0 || at != email.lastIndexOf('@')) {
+            return false;
+        }
+
+        // Check domain separator
+        int dot = email.lastIndexOf('.');
+
+        if (dot <= at + 1 || dot >= email.length() - 2) {
+            return false;
+        }
+
+        return true;
+    }
+}
